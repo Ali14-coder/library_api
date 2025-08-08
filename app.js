@@ -1,5 +1,6 @@
 //calling in express to be used thorughout the application
 const express = require('express'); //telling system that we require a specific import
+require ('dotenv').config();
 
 //calling in in our router
 const testRoutes = require('./routes/testRoutes.js')
@@ -25,9 +26,10 @@ app.use((req, res, next) => {
 //finally, we point the app to where our routes live
 app.use('/v1/test', testRoutes) //this means that as soon as a request with this signature comes in, go look wihtin the testroutes file to determine whether it exists
 
+const port = process.env.API_PORT || 3000
 
 //starting the server
 //tells teh API to start listening on a port we provide (which will eventually move to a .env file)
-app.listen(3000, () =>{
-    console.log(`The API is now listening on port 3000.`)
+app.listen(port, () =>{
+    console.log(`The API is now listening on port ${port}.`)
 }) //3000 is the port that we want our program to listen on

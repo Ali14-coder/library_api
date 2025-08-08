@@ -9,6 +9,7 @@ const router = express.Router();
 // We then specify which URL it lives at
 //We finally tell it which method in the controller will handle the logic
 router.get('/healthCheck', testController.healthCheck)
+router.post('/greet', testController.greeter)
 
 //Exporting our router (map), so that we can call it in the main program (app.js)
 module.exports = router
