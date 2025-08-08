@@ -9,6 +9,7 @@ const healthCheck = async(req, res) => {
 //this exposes the healthCheck method so that other files can see it
 //by exporting our methods, we make them accessible in any other file that we call this file in
 //think "public", from c#/java0
-module.export = {
+
+module.exports = {
     healthCheck
 }
